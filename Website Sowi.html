@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wahlprogramm Heiligenhaus - Zukunftspartei</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 100%); color: #333; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%); color: white; padding: 2rem 0; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 2.5rem; font-weight: 700; }
+        header p { margin: 0.5rem 0 0; font-size: 1.1rem; opacity: 0.9; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .quiz { background: white; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1); animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .quiz h2 { color: #1976d2; text-align: center; margin-bottom: 1.5rem; }
+        .question { margin-bottom: 1.5rem; }
+        .question label { display: block; margin: 0.5rem 0; cursor: pointer; padding: 0.5rem; border-radius: 6px; transition: background 0.3s; }
+        .question label:hover { background: #e3f2fd; }
+        .question input[type="radio"] { margin-right: 0.5rem; }
+        button { background: #4caf50; color: white; border: none; padding: 1rem 2rem; border-radius: 6px; font-size: 1rem; cursor: pointer; transition: background 0.3s; margin: 0.5rem; }
+        button:hover { background: #45a049; }
+        .programm { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .thema { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+        .thema:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .thema h3 { color: #1976d2; margin-top: 0; }
+        .highlight { border-left: 4px solid #4caf50; background: #f1f8e9; }
+        .cta { text-align: center; margin: 3rem 0; padding: 2rem; background: #fff3e0; border-radius: 12px; }
+        .cta button { background: #ff9800; margin: 0 1rem; }
+        .cta button:hover { background: #f57c00; }
+        footer { background: #1976d2; color: white; text-align: center; padding: 1rem; margin-top: 3rem; }
+        @media (max-width: 768px) { .container { padding: 1rem; } header h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-seedling"></i> Zukunftspartei Heiligenhaus</h1>
+        <p>Unsere Vision für ein pünktliches, modernes und wirtschaftsstarkes Heiligenhaus</p>
+    </header>
+
+    <div class="container">
+        <section class="quiz" id="quiz">
+            <h2><i class="fas fa-question-circle"></i> Was ist dir wichtig für Heiligenhaus?</h2>
+            <p style="text-align: center; font-style: italic;">Beantworte 3 Fragen, um dein Wahlprogramm zu finden.</p>
+            <form id="quizForm">
+                <div class="question">
+                    <strong>1. Was möchtest du in Heiligenhaus verbessern?</strong><br>
+                    <label><input type="radio" name="q1" value="oepnv"> Pünktlicher ÖPNV</label>
+                    <label><input type="radio" name="q1" value="infrastruktur"> Weniger Baustellen</label>
+                    <label><input type="radio" name="q1" value="wirtschaft"> Wirtschaftsförderung</label>
+                </div>
+                <div class="question">
+                    <strong>2. Was ist deine Priorität für die Stadt?</strong><br>
+                    <label><input type="radio" name="q2" value="oepnv"> Mehr Busse und Bahnen</label>
+                    <label><input type="radio" name="q2" value="infrastruktur"> Bessere Straßen</label>
+                    <label><input type="radio" name="q2" value="wirtschaft"> Mehr Arbeitsplätze</label>
+                </div>
+                <div class="question">
+                    <strong>3. Was würde Heiligenhaus attraktiver machen?</strong><br>
+                    <label><input type="radio" name="q3" value="oepnv"> Zuverlässiger Nahverkehr</label>
+                    <label><input type="radio" name="q3" value="infrastruktur"> Schnelle Bauprojekte</label>
+                    <label><input type="radio" name="q3" value="wirtschaft"> Stärkung lokaler Firmen</label>
+                </div>
+                <button type="button" onclick="submitQuiz()">Quiz abschließen & Programm sehen</button>
+            </form>
+        </section>
+
+        <section class="programm" id="programm">
+            <div class="thema" id="oepnv">
+                <h3><i class="fas fa-bus"></i> ÖPNV in Heiligenhaus verbessern</h3>
+                <p>Wir machen den Nahverkehr pünktlicher und dichter. Mehr Busse, bessere Verbindungen zu Düsseldorf und Essen, und digitale Fahrpläne für alle.</p>
+                <details>
+                    <summary>Unsere Pläne</summary>
+                    <ul>
+                        <li>Echtzeit-Tracking für Busse in Heiligenhaus</li>
+                        <li>Erhöhung der Taktzeiten an Abenden und Wochenenden</li>
+                        <li>Einführung von E-Bussen für saubere Mobilität</li>
+                    </ul>
+                </details>
+            </div>
+            <div class="thema" id="infrastruktur">
+                <h3><i class="fas fa-road"></i> Infrastruktur modernisieren</h3>
+                <p>Schluss mit langen Baustellen! Effizientes Management, schnellere Fertigstellung und bessere Straßen für Heiligenhaus.</p>
+                <details>
+                    <summary>Unsere Pläne</summary>
+                    <ul>
+                        <li>Koordinierte Baustellenplanung zur Minimierung von Staus</li>
+                        <li>Modernisierung der Hauptverkehrsstraßen</li>
+                        <li>Fahrradwege für sicheres Pendeln</li>
+                    </ul>
+                </details>
+            </div>
+            <div class="thema" id="wirtschaft">
+                <h3><i class="fas fa-chart-line"></i> Wirtschaft & Industrie fördern</h3>
+                <p>Wir stärken lokale Unternehmen und schaffen Arbeitsplätze in Heiligenhaus durch gezielte Förderung und Innovation.</p>
+                <details>
+                    <summary>Unsere Pläne</summary>
+                    <ul>
+                        <li>Steuererleichterungen für KMU in Heiligenhaus</li>
+                        <li>Gründerzentrum für Start-ups im Technologiebereich</li>
+                        <li>Partnerschaften mit Industrie für Ausbildungsplätze</li>
+                    </ul>
+                </details>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2><i class="fas fa-heart"></i> Unterstütze uns!</h2>
+            <p>Teile unser Programm und hilf, Heiligenhaus zu verbessern.</p>
+            <button onclick="shareSocial('twitter')"><i class="fab fa-twitter"></i> Auf X teilen</button>
+            <button onclick="shareSocial('facebook')"><i class="fab fa-facebook"></i> Auf Facebook teilen</button>
+            <button onclick="window.open('https://www.spenden.de/zukunft-heiligenhaus', '_blank')"><i class="fas fa-donate"></i> Spenden</button>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Zukunftspartei Heiligenhaus. Für eine bessere Stadt. <i class="fas fa-info-circle"></i> Impressum</p>
+    </footer>
+
+    <script>
+        function submitQuiz() {
+            const form = document.getElementById('quizForm');
+            const formData = new FormData(form);
+            const q1 = formData.get('q1');
+            const q2 = formData.get('q2');
+            const q3 = formData.get('q3');
+
+            if (!q1 || !q2 || !q3) {
+                alert('Bitte beantworte alle Fragen!');
+                return;
+            }
+
+            const counts = { oepnv: 0, infrastruktur: 0, wirtschaft: 0 };
+            [q1, q2, q3].forEach(answer => counts[answer]++);
+            const topPriority = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+
+            document.querySelectorAll('.thema').forEach(el => el.classList.remove('highlight'));
+            document.getElementById(topPriority).classList.add('highlight');
+
+            alert(`Deine Priorität: ${topPriority === 'oepnv' ? 'ÖPNV' : topPriority === 'infrastruktur' ? 'Infrastruktur' : 'Wirtschaft'}! Schau dir die hervorgehobenen Punkte an.`);
+            document.getElementById('quiz').style.display = 'none';
+        }
+
+        function shareSocial(platform) {
+            const url = window.location.href;
+            const text = 'Entdecke das Wahlprogramm der Zukunftspartei für Heiligenhaus! #Wahl2025';
+            if (platform === 'twitter') {
+                window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+            } else if (platform === 'facebook') {
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
